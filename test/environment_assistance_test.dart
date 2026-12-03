@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:delivery_photo_assist/src/domain/clarity.dart';
 import 'package:delivery_photo_assist/src/domain/guidance.dart';
 import 'package:delivery_photo_assist/src/domain/scene_text.dart';
@@ -134,10 +136,12 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: Scaffold(
             body: FirstShotReference(
-              image: AssetImage('test/fixtures/synthetic.jpg'),
+              image: MemoryImage(
+                File('test/fixtures/synthetic.jpg').readAsBytesSync(),
+              ),
             ),
           ),
         ),

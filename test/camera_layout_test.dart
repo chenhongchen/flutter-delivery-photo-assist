@@ -38,6 +38,10 @@ void main() {
       Rect? shutter, dock, tabs, zoomOne;
       var galleryTaps = 0;
       final boundary = GlobalKey();
+      // Load the unchanged fixture in the test process, outside app assets.
+      final fixtureImage = MemoryImage(
+        File('test/fixtures/synthetic.jpg').readAsBytesSync(),
+      );
       for (final state in CaptureState.values) {
         final stage = state == CaptureState.attention
             ? ShotStage.parcel
@@ -56,10 +60,7 @@ void main() {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.asset(
-                        'test/fixtures/synthetic.jpg',
-                        fit: BoxFit.cover,
-                      ),
+                      Image(image: fixtureImage, fit: BoxFit.cover),
                       CameraChrome(
                         stage: stage,
                         savedStages: state == CaptureState.ready
@@ -88,7 +89,7 @@ void main() {
                             ? '可能模糊'
                             : '较清晰',
                         firstShot: stage == ShotStage.environment
-                            ? const AssetImage('test/fixtures/synthetic.jpg')
+                            ? fixtureImage
                             : null,
                         notice: state == CaptureState.ready
                             ? '两张已保存，可回看或重新拍摄'
