@@ -32,5 +32,3 @@ flutter:
         pluginClass: DeliveryPhotoAssistPlugin
       ios:
         pluginClass: DeliveryPhotoAssistPlugin
-  assets:
-    - test/fixtures/synthetic.jpg
